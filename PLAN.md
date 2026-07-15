@@ -7,20 +7,20 @@ before writing files.
 
 ## Phase 0 — Repo bootstrap (one session)
 
-- [ ] `mkdocs.yml` with Material theme: navigation tabs, dark/light palette
+- [x] `mkdocs.yml` with Material theme: navigation tabs, dark/light palette
       (deep green accent), search, code copy buttons, repo link
-- [ ] `docs/index.md` — positioning page: who this is for, the four
+- [x] `docs/index.md` — positioning page: who this is for, the four
       differentiators, what you'll build, honest "what this is not"
-- [ ] `docs/setup.md` — pre-work: Python 3.11+, git, clone instructions,
+- [x] `docs/setup.md` — pre-work: Python 3.11+, git, clone instructions,
       optional agent CLI (any SKILL.md-compatible agent; workshop runs fully
       in demo mode without one)
-- [ ] `.github/workflows/deploy.yml` — build + publish to GitHub Pages on
+- [x] `.github/workflows/deploy.yml` — build + publish to GitHub Pages on
       push to main
-- [ ] `.github/workflows/qa.yml` — PR gate: sanitize.sh, both library
+- [x] `.github/workflows/qa.yml` — PR gate: sanitize.sh, both library
       validators against all skills, `mkdocs build --strict`
-- [ ] Confirm both `library/tools/` validators run against all three
+- [x] Confirm both `library/tools/` validators run against all three
       bundled skills (library/ ships inside this starter)
-- [ ] README.md — short: what/why/link to site; not a duplicate of index.md
+- [x] README.md — short: what/why/link to site; not a duplicate of index.md
 
 ## Phase 1 — Concept modules (port from existing material)
 
@@ -90,3 +90,5 @@ against `library/`.
 ## Session log
 
 Append one line per working session: date — what shipped — what's next.
+
+2026-07-15 — Phase 0 complete: MkDocs Material skeleton (index + setup), CI (Pages deploy + PR QA gate), README, .gitignore; all three gates green on all three skills. Next: Phase 1 modules 01–02 (Run B), stop at CP2.
