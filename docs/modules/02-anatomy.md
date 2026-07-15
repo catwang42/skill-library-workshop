@@ -72,7 +72,7 @@ the skill *trigger* — the single biggest failure mode is a description so vagu
 the agent never loads the skill at all. Module 03 is entirely about getting
 this right; for now, just see that discovery lives here, in layer 1.
 
-## Layers 2 and 3: body and references, never both
+## Layers 2 and 3: split, don't duplicate
 
 The body carries the workflow and the gotchas. When a chunk of detail is bulky
 and only needed at one step, it moves to `references/` and the body links to it:

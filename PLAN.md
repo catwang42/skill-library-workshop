@@ -29,13 +29,13 @@ Use the module-writer skill for each.
 
 - [x] `docs/modules/01-why-skills.md` — value-is-a-delta thesis, is/is-not
 - [x] `docs/modules/02-anatomy.md` — structure, progressive disclosure
-- [ ] `docs/modules/03-writing-skills.md` — description-as-trigger, signal vs
+- [x] `docs/modules/03-writing-skills.md` — description-as-trigger, signal vs
       noise, caps-lock smell, experience-before-theory
-- [ ] `docs/modules/04-library-design.md` — three tiers, configs/inheritance,
+- [x] `docs/modules/04-library-design.md` — three tiers, configs/inheritance,
       context economics
-- [ ] `docs/modules/05-evals-and-ablation.md` — eval-as-contract, task tests
+- [x] `docs/modules/05-evals-and-ablation.md` — eval-as-contract, task tests
       vs quizzes, ablation, three-bucket diagnosis
-- [ ] `docs/modules/06-governance-lifecycle.md` — ownership, review policy,
+- [x] `docs/modules/06-governance-lifecycle.md` — ownership, review policy,
       official skills, create→retire, online quality signals (pattern level)
 
 ## Phase 2 — Core exercise arc (the moat: evals + ablation first)
@@ -56,6 +56,8 @@ against `library/`.
 - [ ] ex06_run_ablation — skilleval.py with/without; read lift; interpret
 - [ ] ex07_eval_fix_loop — three seeded failures, one per diagnosis bucket;
       reader classifies and fixes each
+- [ ] Convert module "Drill it" plain-text exercise slugs (modules 01–06) into
+      real links as each exercise lands (full cross-linking pass is Phase 4)
 
 ## Phase 3 — Library operations exercises
 
@@ -93,3 +95,5 @@ Append one line per working session: date — what shipped — what's next.
 
 2026-07-15 — Phase 0 complete: MkDocs Material skeleton (index + setup), CI (Pages deploy + PR QA gate), README, .gitignore; all three gates green on all three skills. Next: Phase 1 modules 01–02 (Run B), stop at CP2.
 2026-07-15 — Pinned toolchain in requirements.txt (mkdocs <2.0); workflows + docs install from it. Modules 01 (why-skills) + 02 (anatomy) written, content-reviewer APPROVE, gates green, nav wired. Next: STOP at CP2 for voice calibration, then modules 03–06.
+2026-07-15 — CP2 feedback applied (honest demo labeling in 01+setup, zero-delta mechanism, heading rename; standing content rules saved to memory). Modules 03–06 written under module-writer, all content-reviewer APPROVE, gates green, nav wired. Phase 1 modules complete. Next: sanitization-auditor sweep of docs/ → reference/audit-phase1.md, then open Phase 1 PR.
+2026-07-15 — Phase 1 complete. sanitization-auditor sweep saved to reference/audit-phase1.md: mechanical scan CLEAN, no blockers, two needs-review items resolved in content (NR-1: renamed --xid → --run-id in module 03; NR-2: generalized module 06 online-signals rubric to explicitly illustrative, LLM-as-judge anchored; both content-reviewer re-APPROVE). STOP condition raised — auditor suggests adding the x-prefixed experiment-ID token to banned-terms.txt; NOT actioned (contract file + STOP condition + token is ambiguous, e.g. PostgreSQL transaction IDs). Escalated to human. Also holding on whether to open the Phase 1 PR (Run B instruction ended at saving the report). Branch phase-1-modules pushed.
