@@ -106,12 +106,12 @@ patches the one in front of you.
 
 ```markdown
 <!-- Overfit: patches your test case, rots the moment the ID changes -->
-For experiment 12345, pass --xid=12345.
+For run 12345, pass --run-id=12345.
 ```
 
 ```markdown
 <!-- Generalized: states the underlying rule, works on every future ID -->
-Pass IDs via --xid; the tool rejects bare numeric arguments.
+Pass IDs via --run-id; the tool rejects bare numeric arguments.
 ```
 
 Encode the reason, not the instance — the same rationale-over-rules discipline as

@@ -73,14 +73,18 @@ a deterministic fix beats spending agent context forever. Ship with a final
 `--runs=5` ablation and the `EVAL_REPORT` link the review gate requires.
 
 Maintenance is where the operator mindset shows. Beyond keeping `SKILL.md` in
-sync with the tool, healthy libraries watch **online quality signals** as a
-pattern: production trajectories are auto-judged on dimensions like instruction
-adherence, execution success, and applicability, each graded on a small scale,
-then rolled into a single score — for example `100 × (SUCCESS + 0.5×PARTIAL) /
-total`, so 8 SUCCESS, 2 PARTIAL, and 0 FAILURE across ten trajectories scores a
-90. Cluster the low-scoring trajectories by root cause and each cluster
-becomes a ranked, concrete fix — the same "diagnose before editing" loop from
-Module 05, now fed by real usage instead of a fixed eval suite.
+sync with the tool, healthy libraries watch **online quality signals**: a
+pattern where production trajectories are auto-graded by an LLM-as-judge — a
+public, widely used evaluation technique — on a handful of quality dimensions
+(instruction adherence, execution success, and applicability are reasonable
+choices), then rolled into a single score. The exact rubric is a design choice,
+not a standard; any monotonic scheme works. One illustrative construction grades
+each trajectory SUCCESS / PARTIAL / FAILURE and computes
+`100 × (SUCCESS + 0.5×PARTIAL) / total` — so 8 SUCCESS, 2 PARTIAL, and 0 FAILURE
+across ten trajectories would score 90. Whatever the formula, cluster the
+low-scoring trajectories by root cause and each cluster becomes a ranked,
+concrete fix — the same "diagnose before editing" loop from Module 05, now fed
+by real usage instead of a fixed eval suite.
 
 ## Retire on evidence
 
