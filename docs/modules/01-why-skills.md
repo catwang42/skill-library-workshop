@@ -46,7 +46,7 @@ model doesn't already have and can't reconstruct.
 The workshop's `incident_triage` skill claims a specific behavior change: given
 a vague "bookings are failing" report, the agent should pull firing alerts,
 correlate recent deploys, assign a severity, and draft a structured summary.
-Run its eval with and without the skill loaded and you get a number:
+Run its eval with and without the skill loaded and you get a lift report:
 
 ```text
 with-skill pass rate:    100.0%
@@ -54,18 +54,32 @@ without-skill pass rate:  33.3%
 lift:                    +66.7 pts
 ```
 
-Without the skill the agent handles only the easy case; with it, all three.
-That +66.7 is the delta. It is also the justification for the context the
-skill consumes on every turn it's loaded. A skill that can't show a delta is
-either teaching the model things it already knows, or solving a problem nobody
-has — and in both cases it's costing tokens for nothing.
+!!! note "This is demo output, not a measurement"
+    The bundled `skilleval.py` runs in `--demo` mode, which *simulates* both the
+    agent's trajectory and the judge's verdict — it exists to show you the shape
+    of the report (cases, pass rates, the lift line), not to measure a real
+    skill. The `+66.7` above is illustrative. Genuine lift numbers only arrive
+    once the harness is wired to a live agent, which is a tracked Phase 5 task
+    on the build plan. What is real today is the *workflow*: run with, run
+    without, compare, decide.
 
-That last sentence is not a metaphor — it's the literal ship gate you'll
-enforce later. When a skill's measured lift is flat, the decision isn't "polish
-it and hope"; it's fix the skill until the delta appears or don't ship it, because
-an agent carrying a zero-delta skill is strictly worse off than one without it.
-This is the thesis the rest of the workshop builds on, and you'll measure it
-directly in the ablation exercises.
+Read that bottom line as the delta the skill is claiming: without it the agent
+handles only the easy case, with it all three. Whatever produces the number,
+the lift is what justifies the context the skill consumes on every turn it's
+loaded. A skill that can't show a delta is either teaching the model things it
+already knows or solving a problem nobody has — and in both cases it's costing
+tokens for nothing.
+
+That last point is mechanical, not rhetorical. A skill's description sits in the
+agent's system prompt on *every* request, whether or not the skill ever
+triggers — that standing presence is how the agent discovers it in the first
+place (Module 02). So a zero-delta skill isn't neutral: it pays a context cost
+on every turn and returns no behavior change to offset it. Zero benefit plus a
+standing cost is strictly negative — an agent carrying a zero-delta skill is
+measurably worse off than one without it — which is why flat lift is a
+ship-blocker, not a polish-later. Fix the skill until the delta appears, or
+don't ship it. This is the thesis the rest of the workshop builds on, and you'll
+measure it directly in the ablation exercises.
 
 ## What the delta framing changes about what you write
 

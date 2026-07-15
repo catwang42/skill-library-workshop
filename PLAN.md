@@ -56,6 +56,8 @@ against `library/`.
 - [ ] ex06_run_ablation — skilleval.py with/without; read lift; interpret
 - [ ] ex07_eval_fix_loop — three seeded failures, one per diagnosis bucket;
       reader classifies and fixes each
+- [ ] Convert module "Drill it" plain-text exercise slugs (modules 01–06) into
+      real links as each exercise lands (full cross-linking pass is Phase 4)
 
 ## Phase 3 — Library operations exercises
 

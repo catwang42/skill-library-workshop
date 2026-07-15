@@ -105,12 +105,16 @@ suite: incident_triage  cases: 3  runs/case: 1  ablation: True
   Ship guidance: a skill that shows no meaningful lift does not justify its context cost — fix it or don't ship it.
 ```
 
-Three cases, run with and without the skill. Without it the agent handles only
-the straightforward error-spike case (1 of 3); with it, all three pass — hence
-the 33.3% → 100% jump. That `lift` number is the heart of the workshop: the measured delta between the
-agent *with* the skill and *without* it. In `--demo` mode the trajectories are
-simulated, so the numbers are illustrative — but the workflow and the report
-are exactly what you'd get against a real agent.
+Three cases, run with and without the skill; the `lift` line — the gap between
+the two pass rates — is the delta that the whole workshop turns on.
+
+!!! warning "These numbers are simulated, not measured"
+    `--demo` mode *simulates* both the agent's trajectory and the judge's
+    verdict. It exists so you can see the report's shape — cases, pass rates,
+    the lift line — without wiring up a live agent. The `+66.7` is illustrative,
+    not a measurement. Real lift numbers arrive only when the harness is
+    connected to a live agent, a tracked Phase 5 task. What's real today is the
+    *workflow*: run with, run without, compare, decide.
 
 ## 4. (Optional) preview the site locally
 
