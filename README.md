@@ -22,7 +22,7 @@ runs fully in demo mode — no vendor account or live agent required.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install mkdocs-material pyyaml
+pip install -r requirements.txt
 mkdocs serve   # http://127.0.0.1:8000
 ```
 
