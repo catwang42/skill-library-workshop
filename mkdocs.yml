@@ -59,3 +59,7 @@ nav:
   - Modules:
     - modules/01-why-skills.md
     - modules/02-anatomy.md
+    - modules/03-writing-skills.md
+    - modules/04-library-design.md
+    - modules/05-evals-and-ablation.md
+    - modules/06-governance-lifecycle.md
