@@ -1,0 +1,59 @@
+/* Restrained polish on top of the Material default.
+   Goal: the Material default done well — not a marketing page. */
+
+:root {
+  /* Slightly larger card radius than the Material default. */
+  --skl-card-radius: 0.6rem;
+}
+
+/* Grid cards: gentle rounding + a subtle lift on hover. */
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid > .card {
+  border-radius: var(--skl-card-radius);
+  transition:
+    border-color 125ms ease,
+    box-shadow 125ms ease,
+    transform 125ms ease;
+}
+
+.md-typeset .grid.cards > ul > li:hover {
+  border-color: var(--md-accent-fg-color);
+  box-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.08);
+  transform: translateY(-0.1rem);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li:hover {
+  box-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.4);
+}
+
+/* Card titles inherit the accent so the icon + heading read as one unit. */
+.md-typeset .grid.cards > ul > li > hr {
+  margin: 0.8em 0;
+}
+
+/* Hero block on the landing page. */
+.skl-hero {
+  padding: 1.2rem 0 0.4rem;
+}
+
+.skl-hero h1 {
+  margin-bottom: 0.2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.skl-hero .skl-tagline {
+  font-size: 1.15rem;
+  color: var(--md-default-fg-color--light);
+  margin-top: 0;
+}
+
+/* Primary call-to-action button spacing under the hero. */
+.md-typeset .skl-hero .md-button {
+  margin-top: 0.6rem;
+}
+
+/* Slightly rounded code blocks to match the cards. */
+.md-typeset pre > code {
+  border-radius: 0.4rem;
+}
