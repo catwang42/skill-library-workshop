@@ -1,0 +1,8 @@
+# Owning team is accountable for this skill's quality score,
+# eval health, and user-reported issues.
+team: sre-platform
+approvers:
+  - alice
+  - budi
+issue_tracker: JIRA/SRE-SKILLS
+support_slo: 5 business days

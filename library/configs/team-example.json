@@ -1,0 +1,7 @@
+{
+  "_comment": "A team's curated collection. Team members consume this via 'inherits' in their personal config.",
+  "entries": [
+    { "path": "teams/payments/skills", "include_only": ["reconciliation", "chargeback_review"] },
+    { "path": "skills", "exclude": ["partner_api"] }
+  ]
+}

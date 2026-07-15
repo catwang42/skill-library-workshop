@@ -1,0 +1,12 @@
+suite_name: my_skill_name
+timeout_seconds: 300
+
+cases:
+  - name: realistic_task_case
+    prompt: >-
+      {A task a real user would type. Never mention tool names, subcommands,
+      or flags - the SKILL.md teaches those; the eval verifies they were
+      learned.}
+    expectations:
+      - "{What should be TRUE when the agent finishes - outcome, not method}"
+      - "{Pin a verifiable value when you know the right answer}"

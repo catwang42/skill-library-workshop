@@ -1,0 +1,6 @@
+team: data-platform
+approvers:
+  - chen
+  - dewi
+issue_tracker: JIRA/DATA-SKILLS
+support_slo: 5 business days

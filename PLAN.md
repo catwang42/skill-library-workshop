@@ -1,0 +1,92 @@
+# Build Plan — Skill Library Field Workshop
+
+Claude Code: work through phases in order. Within a phase, finish each item to
+the Definition of done in CLAUDE.md before starting the next. Check items off
+as they complete. If a task is ambiguous, propose an approach in plan mode
+before writing files.
+
+## Phase 0 — Repo bootstrap (one session)
+
+- [ ] `mkdocs.yml` with Material theme: navigation tabs, dark/light palette
+      (deep green accent), search, code copy buttons, repo link
+- [ ] `docs/index.md` — positioning page: who this is for, the four
+      differentiators, what you'll build, honest "what this is not"
+- [ ] `docs/setup.md` — pre-work: Python 3.11+, git, clone instructions,
+      optional agent CLI (any SKILL.md-compatible agent; workshop runs fully
+      in demo mode without one)
+- [ ] `.github/workflows/deploy.yml` — build + publish to GitHub Pages on
+      push to main
+- [ ] `.github/workflows/qa.yml` — PR gate: sanitize.sh, both library
+      validators against all skills, `mkdocs build --strict`
+- [ ] Confirm both `library/tools/` validators run against all three
+      bundled skills (library/ ships inside this starter)
+- [ ] README.md — short: what/why/link to site; not a duplicate of index.md
+
+## Phase 1 — Concept modules (port from existing material)
+
+Source: the six docs and deck outline in `reference/content-inventory.md`.
+Use the module-writer skill for each.
+
+- [ ] `docs/modules/01-why-skills.md` — value-is-a-delta thesis, is/is-not
+- [ ] `docs/modules/02-anatomy.md` — structure, progressive disclosure
+- [ ] `docs/modules/03-writing-skills.md` — description-as-trigger, signal vs
+      noise, caps-lock smell, experience-before-theory
+- [ ] `docs/modules/04-library-design.md` — three tiers, configs/inheritance,
+      context economics
+- [ ] `docs/modules/05-evals-and-ablation.md` — eval-as-contract, task tests
+      vs quizzes, ablation, three-bucket diagnosis
+- [ ] `docs/modules/06-governance-lifecycle.md` — ownership, review policy,
+      official skills, create→retire, online quality signals (pattern level)
+
+## Phase 2 — Core exercise arc (the moat: evals + ablation first)
+
+Use the exercise-writer skill for every exercise. Each must run end-to-end
+against `library/`.
+
+- [ ] ex01_dissect_a_skill — anatomy walk of incident_triage; reader predicts
+      trigger behavior from the description alone
+- [ ] ex02_experience_before_theory — attempt a task with no skill, log
+      failures, turn the failure log into a draft SKILL.md
+- [ ] ex03_fix_the_trigger — given a deliberately vague description, fix it;
+      validate_skill.py as the feedback loop
+- [ ] ex04_signal_vs_noise — edit a bloated skill body down; refactor
+      caps-lock directives into rationale
+- [ ] ex05_write_the_contract — write EVAL.yaml for a provided skill; quiz
+      vs task discrimination drills
+- [ ] ex06_run_ablation — skilleval.py with/without; read lift; interpret
+- [ ] ex07_eval_fix_loop — three seeded failures, one per diagnosis bucket;
+      reader classifies and fixes each
+
+## Phase 3 — Library operations exercises
+
+- [ ] ex08_design_the_library — tiers, org-defaults curation, config
+      inheritance; context-economics worksheet
+- [ ] ex09_review_a_submission — a deliberately flawed skill PR; apply the
+      governance checklist; write the review verdict
+- [ ] ex10_retire_a_skill — usage + lift data provided; decide
+      retire/keep/consolidate; execute the retirement checklist
+- [ ] Stretch page: simulate online signals — score mock trajectories with
+      the quality formula, cluster findings, draft a tuner-style fix
+
+## Phase 4 — Resources & polish
+
+- [ ] `docs/resources/cheatsheet.md` — one-page: anatomy, description rules,
+      eval rules, diagnosis table, lifecycle triggers
+- [ ] `docs/resources/facilitator-guide.md` — timings, common stumbles,
+      discussion prompts per exercise
+- [ ] `docs/resources/review-checklist.md` — the 11-point checklist as a
+      printable page
+- [ ] Cross-linking pass: every module links to its exercises and vice versa
+- [ ] Full read-through by content-reviewer subagent, one exercise at a time
+
+## Phase 5 — Post-launch (do not start before 0–4 ship)
+
+- [ ] Wire skilleval.py to one real agent CLI backend (headless invocation)
+      so ex06 produces genuine lift numbers; keep --demo as fallback
+- [ ] Compatibility page: same library loaded in three different agents
+- [ ] i18n scaffolding (mkdocs-static-i18n); candidate languages: id, zh
+- [ ] Announcement post draft (personal blog / LinkedIn)
+
+## Session log
+
+Append one line per working session: date — what shipped — what's next.

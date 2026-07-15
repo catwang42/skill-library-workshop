@@ -1,0 +1,8 @@
+{
+  "_comment": "Curated set loaded for every employee's agent by default. Keep this small: every entry adds its description to every user's system prompt.",
+  "entries": [
+    { "path": "skills/incident_triage" },
+    { "path": "skills/sql_analytics" },
+    { "path": "skills/partner_api" }
+  ]
+}

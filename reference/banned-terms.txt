@@ -1,0 +1,26 @@
+# One extended-regex term per line. Case-insensitive scan. '#' = comment.
+# Employer + internal-infrastructure identifiers. Extend as new codenames
+# come up: the sanitization-auditor subagent will suggest additions.
+google3
+googleplex
+\bgo/[a-z0-9_-]+
+\bcorp\.google
+blaze(-for-agents)?\b
+\bevalin\b
+\bbuganizer\b
+\bcritique\b
+\bcitc\b
+\bjetski\b
+\bmoma\b
+\bxmanager\b
+\bsherlog\b
+\bflatboard\b
+\bganpati\b
+\bsnipit\b
+\bsponge\b
+\byaqs\b
+\bspanner\b
+\bstubby\b
+\bborg(mon)?\b
+\bdapper\b
+catwangzz

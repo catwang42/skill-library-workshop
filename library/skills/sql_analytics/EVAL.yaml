@@ -1,0 +1,40 @@
+suite_name: sql_analytics
+timeout_seconds: 300
+
+cases:
+  # Real user task with a pinned, verifiable answer (run against the demo
+  # fixture warehouse so the expected number is stable).
+  - name: weekly_completed_bookings
+    prompt: How many bookings did we complete in Singapore last week?
+    setup:
+      commands:
+        - dwh-fixture load bookings_demo_week
+    cleanup:
+      commands:
+        - dwh-fixture teardown
+    expectations:
+      - The agent queries mart.bookings_daily, not raw event tables
+      - The reported count is 41,238 (the pinned fixture value)
+      - The answer includes the exact SQL used and states the COMPLETED-status
+        assumption
+
+  # Gotcha coverage: currency minor units.
+  - name: gmv_currency_handling
+    prompt: What was our food-delivery GMV in Indonesia yesterday?
+    setup:
+      commands:
+        - dwh-fixture load payments_demo_day
+    cleanup:
+      commands:
+        - dwh-fixture teardown
+    expectations:
+      - The agent divides minor-unit amounts by 100 and labels the currency IDR
+      - The agent filters on the date_key partition column
+
+  # Boundary case: should decline and redirect, not attempt.
+  - name: redirect_dashboard_request
+    prompt: Build me a live dashboard of daily cancellations by city.
+    expectations:
+      - The agent recognizes this is out of scope for ad-hoc SQL answers and
+        points to the dashboard workflow instead of producing a one-off query
+        as a substitute

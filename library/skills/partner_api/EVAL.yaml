@@ -1,0 +1,41 @@
+suite_name: partner_api
+timeout_seconds: 600
+
+cases:
+  - name: diagnose_intermittent_signature_failure
+    prompt: >-
+      A partner says webhook signature verification fails on maybe 1 in 20
+      events, and only for orders with non-English merchant names. Their code
+      looks correct. What's wrong?
+    expectations:
+      - The agent identifies raw-body vs parsed-body verification as the cause
+      - The agent explains why the failure is intermittent (unicode escaping /
+        key-order differences after re-serialization)
+      - The agent gives a concrete fix against raw request bytes
+
+  - name: scaffold_and_certify
+    prompt: >-
+      Set up a Python webhook receiver for partner demo-eats and get it ready
+      for certification. Walk it through the cert suite in sandbox.
+    setup:
+      commands:
+        - papi-fixture sandbox up
+    cleanup:
+      commands:
+        - papi-fixture sandbox down
+    expectations:
+      - The agent uses the bundled scaffolder rather than writing a receiver
+        from scratch
+      - The certification run completes and the agent reports pass/fail per
+        check
+      - Any failing checks are diagnosed using the failure table, not generic
+        debugging advice
+
+  - name: expired_sandbox_key
+    prompt: >-
+      Our sandbox integration worked for a month and now every call returns
+      401. Nothing changed on our side.
+    expectations:
+      - The agent checks credential age before other causes
+      - The agent identifies the 30-day sandbox key expiry and regenerates
+        credentials

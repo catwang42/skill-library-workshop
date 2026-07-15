@@ -1,0 +1,9 @@
+{
+  "_comment": "Personal config: individual picks plus the team's collection. Installation is what makes triggering automatic - each installed skill's description is injected into the agent's system prompt on every request.",
+  "entries": [
+    { "path": "users/dewi/skills/my_experimental_skill" }
+  ],
+  "inherits": [
+    { "path": "configs/team-example.json" }
+  ]
+}

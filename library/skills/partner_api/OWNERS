@@ -1,0 +1,6 @@
+team: partner-platform
+approvers:
+  - farid
+  - grace
+issue_tracker: JIRA/PARTNER-SKILLS
+support_slo: 3 business days
