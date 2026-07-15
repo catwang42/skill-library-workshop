@@ -43,7 +43,7 @@ Use the module-writer skill for each.
 Use the exercise-writer skill for every exercise. Each must run end-to-end
 against `library/`.
 
-- [ ] ex01_dissect_a_skill — anatomy walk of incident_triage; reader predicts
+- [x] ex01_dissect_a_skill — anatomy walk of incident_triage; reader predicts
       trigger behavior from the description alone
 - [ ] ex02_experience_before_theory — attempt a task with no skill, log
       failures, turn the failure log into a draft SKILL.md
@@ -97,3 +97,4 @@ Append one line per working session: date — what shipped — what's next.
 2026-07-15 — Pinned toolchain in requirements.txt (mkdocs <2.0); workflows + docs install from it. Modules 01 (why-skills) + 02 (anatomy) written, content-reviewer APPROVE, gates green, nav wired. Next: STOP at CP2 for voice calibration, then modules 03–06.
 2026-07-15 — CP2 feedback applied (honest demo labeling in 01+setup, zero-delta mechanism, heading rename; standing content rules saved to memory). Modules 03–06 written under module-writer, all content-reviewer APPROVE, gates green, nav wired. Phase 1 modules complete. Next: sanitization-auditor sweep of docs/ → reference/audit-phase1.md, then open Phase 1 PR.
 2026-07-15 — Phase 1 complete. sanitization-auditor sweep saved to reference/audit-phase1.md: mechanical scan CLEAN, no blockers, two needs-review items resolved in content (NR-1: renamed --xid → --run-id in module 03; NR-2: generalized module 06 online-signals rubric to explicitly illustrative, LLM-as-judge anchored; both content-reviewer re-APPROVE). STOP condition raised — auditor suggests adding the x-prefixed experiment-ID token to banned-terms.txt; NOT actioned (contract file + STOP condition + token is ambiguous, e.g. PostgreSQL transaction IDs). Escalated to human. Also holding on whether to open the Phase 1 PR (Run B instruction ended at saving the report). Branch phase-1-modules pushed.
+2026-07-15 — Phase 1 merged to main (human: declined banned-terms addition, opened+merged PR). Applied audit optional softening (org-scale phrasing → "an organization" in modules 04/06; module 06 re-APPROVE). Phase 2 started on branch phase-2-exercises: ex01_dissect_a_skill written under exercise-writer, all commands run and outputs verified, content-reviewer APPROVE, gates green, nav wired. Next: STOP at CP3 (human does ex01 as a learner), then ex02–ex07.

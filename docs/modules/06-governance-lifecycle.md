@@ -38,7 +38,7 @@ that" into "this team fixes it, by this date."
 The review bar tracks how many agents a change can affect — the same personal /
 team / shared tiers from Module 04, now read as escalating review gates. A
 personal skill needs no review; a shared-tier change gets platform review plus an
-eval gate, because a regression there hits every agent in the company. Root approval rights for the
+eval gate, because a regression there hits every agent in the organization. Root approval rights for the
 shared tier stay deliberately narrow, while contributors maintaining one skill
 are added to *that skill's* `OWNERS` rather than the root.
 
