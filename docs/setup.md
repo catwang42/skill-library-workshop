@@ -32,8 +32,12 @@ Python. The only two dependencies are the docs theme and a YAML parser.
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install mkdocs-material pyyaml
+pip install -r requirements.txt
 ```
+
+`requirements.txt` pins the toolchain by major version — MkDocs is held below
+2.0 on purpose (the upstream 2.0 rewrite drops the plugin system Material
+depends on), so your build matches CI.
 
 !!! tip "Windows"
     Activate with `.venv\Scripts\activate` instead of `source`. Everything

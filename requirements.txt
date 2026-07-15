@@ -1,0 +1,9 @@
+# Workshop toolchain. Pinned by major version so the site and validators build
+# reproducibly in CI and locally.
+#
+# mkdocs is capped below 2.0 deliberately: Material for MkDocs warns that the
+# upstream 2.0 rewrite removes the plugin/theming systems with no migration
+# path, so we stay on the 1.x line until Material ships a 2.0-compatible build.
+mkdocs>=1.6,<2.0
+mkdocs-material>=9.7,<10.0
+pyyaml>=6.0,<7.0

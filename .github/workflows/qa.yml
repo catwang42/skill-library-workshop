@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install mkdocs-material pyyaml
+      - run: pip install -r requirements.txt
 
       - name: Sanitize (banned-terms scan)
         run: bash .claude/hooks/sanitize.sh

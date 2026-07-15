@@ -56,3 +56,6 @@ plugins:
 nav:
   - Home: index.md
   - Setup: setup.md
+  - Modules:
+    - modules/01-why-skills.md
+    - modules/02-anatomy.md

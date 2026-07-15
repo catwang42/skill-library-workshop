@@ -27,8 +27,8 @@ before writing files.
 Source: the six docs and deck outline in `reference/content-inventory.md`.
 Use the module-writer skill for each.
 
-- [ ] `docs/modules/01-why-skills.md` — value-is-a-delta thesis, is/is-not
-- [ ] `docs/modules/02-anatomy.md` — structure, progressive disclosure
+- [x] `docs/modules/01-why-skills.md` — value-is-a-delta thesis, is/is-not
+- [x] `docs/modules/02-anatomy.md` — structure, progressive disclosure
 - [ ] `docs/modules/03-writing-skills.md` — description-as-trigger, signal vs
       noise, caps-lock smell, experience-before-theory
 - [ ] `docs/modules/04-library-design.md` — three tiers, configs/inheritance,
@@ -92,3 +92,4 @@ against `library/`.
 Append one line per working session: date — what shipped — what's next.
 
 2026-07-15 — Phase 0 complete: MkDocs Material skeleton (index + setup), CI (Pages deploy + PR QA gate), README, .gitignore; all three gates green on all three skills. Next: Phase 1 modules 01–02 (Run B), stop at CP2.
+2026-07-15 — Pinned toolchain in requirements.txt (mkdocs <2.0); workflows + docs install from it. Modules 01 (why-skills) + 02 (anatomy) written, content-reviewer APPROVE, gates green, nav wired. Next: STOP at CP2 for voice calibration, then modules 03–06.
