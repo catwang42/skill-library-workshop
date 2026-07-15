@@ -11,7 +11,7 @@ everyone's attention, because you are.
 Here's the asymmetry that drives every design decision. A skill in the shared,
 loaded-by-default set costs its description's worth of context to *every* user's
 agent, on *every* turn — even the users who will never trigger it. Ten
-marginal shared skills is a permanent tax on the whole company's context window,
+marginal shared skills is a permanent tax on an entire organization's context window,
 paid whether or not anyone benefits. So the bar for "load this for everyone" is
 much higher than the bar for "this skill is useful." Useful-to-some and
 worth-loading-for-all are different questions, and conflating them is how
@@ -39,7 +39,7 @@ The workshop library uses three tiers that trade off reach against review cost:
 These form a deliberate progression: prototype personal, harden in team,
 promote to shared *only* when a skill is broadly, cross-functionally useful.
 A team-specific skill in the shared directory isn't a convenience — it's the
-context tax above, levied on thousands of people who'll never use it.
+context tax above, levied on everyone in the organization who'll never use it.
 
 ## Configs and inheritance
 
