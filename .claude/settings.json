@@ -14,10 +14,12 @@
       "Bash(cat *)",
       "Bash(grep *)",
       "Bash(bash .claude/hooks/sanitize.sh)",
-      "Bash(chmod +x *)"
+      "Bash(chmod +x *)",
+      "Bash(git push origin *)",
+      "Bash(gh pr create *)"
     ],
     "deny": [
-      "Bash(git push*)",
+      "Bash(git push --force*)",
       "Bash(gh repo edit*)",
       "Read(.env)",
       "Read(**/*.pem)"

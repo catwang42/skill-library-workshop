@@ -72,7 +72,8 @@ On STOP: write the situation and options into PLAN.md's session log, then ask.
   most actions won't prompt.
 - In a session, press Shift+Tab to switch the permission mode to accept
   edits, so file writes don't prompt either.
-- `git push` is deliberately NOT pre-approved — publishing stays a human act.
+- Pushing feature branches and `gh pr create` are pre-approved; pushing to
+  `main` is blocked by a branch ruleset. Merging the PR stays a human act.
 
 ## Optional: fully headless runs
 

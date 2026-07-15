@@ -32,8 +32,10 @@ contain ZERO internal references. Hard rules:
 
 Work autonomously through PLAN.md per AUTORUN.md: self-review every
 deliverable with the content-reviewer subagent, stop ONLY at the four
-checkpoints or a STOP condition, commit locally after each deliverable, and
-never run `git push` — publishing is always the human's action.
+checkpoints or a STOP condition, and commit locally after each deliverable.
+
+Push feature branches and open a PR; never push to `main` directly. Merging
+is always the human's action.
 
 ## Repo layout
 

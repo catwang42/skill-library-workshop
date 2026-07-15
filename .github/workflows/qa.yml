@@ -1,0 +1,38 @@
+name: QA
+
+# PR gate: the same three checks the local autonomous loop runs, enforced on
+# every pull request so nothing merges without passing them.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install mkdocs-material pyyaml
+
+      - name: Sanitize (banned-terms scan)
+        run: bash .claude/hooks/sanitize.sh
+
+      - name: Validate every skill's structure
+        run: |
+          for skill in library/skills/*/; do
+            python3 library/tools/validate_skill.py "$skill"
+          done
+
+      - name: Run every skill's eval (demo ablation)
+        run: |
+          for eval in library/skills/*/EVAL.yaml; do
+            echo "== $eval =="
+            python3 library/tools/skilleval.py run "$eval" \
+              --with-vs-without-skill --demo
+          done
+
+      - name: Build site (strict)
+        run: mkdocs build --strict
