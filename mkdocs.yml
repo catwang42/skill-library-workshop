@@ -63,3 +63,5 @@ nav:
     - modules/04-library-design.md
     - modules/05-evals-and-ablation.md
     - modules/06-governance-lifecycle.md
+  - Exercises:
+    - exercises/ex01_dissect_a_skill.md
